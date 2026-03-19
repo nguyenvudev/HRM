@@ -1,149 +1,237 @@
-Hệ thống quản lý nhân sự (Human Resource Management) toàn diện, được xây dựng với kiến trúc full-stack sử dụng Spring Boot (backend) và React (frontend).
+# HRM - He Thong Quan Ly Nhan Su
 
-Mục Lục
+[![Java](https://img.shields.io/badge/Java-17+-orange?logo=java)](https://www.java.com/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen?logo=springboot)](https://spring.io/projects/spring-boot)
+[![React](https://img.shields.io/badge/React-18.x-blue?logo=react)](https://reactjs.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Giới Thiệu
-Tính Năng
-Công Nghệ Sử Dụng
-Cấu Trúc Dự Án
-Yêu Cầu Hệ Thống
-Cài Đặt & Chạy
-Cấu Hình
-API Documentation
-Đóng Góp
+He thong quan ly nhan su (Human Resource Management) toan dien, duoc xay dung voi kien truc full-stack su dung **Spring Boot** (backend) va **React** (frontend).
 
-Giới Thiệu
-HRM là ứng dụng web hỗ trợ doanh nghiệp quản lý toàn bộ quy trình nhân sự — từ thông tin nhân viên, phòng ban, chấm công, đến tính lương và đánh giá hiệu suất. Hệ thống được thiết kế với giao diện thân thiện, dễ sử dụng cho cả quản lý lẫn nhân viên.
+---
 
-Tính Năng
-Quản Lý Nhân Viên
+## Muc Luc
 
-Thêm, sửa, xóa thông tin nhân viên
-Quản lý hồ sơ cá nhân, hợp đồng lao động
-Phân quyền theo vai trò (Admin, HR, Nhân viên)
+- [Gioi Thieu](#gioi-thieu)
+- [Tinh Nang](#tinh-nang)
+- [Cong Nghe Su Dung](#cong-nghe-su-dung)
+- [Cau Truc Du An](#cau-truc-du-an)
+- [Yeu Cau He Thong](#yeu-cau-he-thong)
+- [Cai Dat va Chay](#cai-dat-va-chay)
+- [Cau Hinh](#cau-hinh)
+- [API Documentation](#api-documentation)
+- [Dong Gop](#dong-gop)
 
-Chấm Công & Nghỉ Phép
+---
 
-Theo dõi giờ vào/ra hàng ngày
-Quản lý đơn xin nghỉ phép, phê duyệt online
-Báo cáo chấm công theo tháng/quý
+## Gioi Thieu
 
-Tính Lương
+HRM la ung dung web ho tro doanh nghiep quan ly toan bo quy trinh nhan su — tu thong tin nhan vien, cham cong, den tinh luong va danh gia hieu suat. He thong duoc thiet ke voi giao dien than thien, de su dung cho ca quan ly lan nhan vien.
 
-Tự động tính lương dựa trên bảng công
-Quản lý phụ cấp, thưởng, khấu trừ
-Xuất bảng lương PDF
+---
 
-Báo Cáo & Thống Kê
+## Tinh Nang
 
-Dashboard tổng quan nhân sự
-Biểu đồ phân tích theo phòng ban, thời gian
-Xuất báo cáo Excel/PDF
+### Quan Ly Nhan Vien
 
-🛠️ Công Nghệ Sử Dụng
-Backend
-Công nghệPhiên bảnMô tảJava17+Ngôn ngữ lập trình chínhSpring Boot3.xFramework backendSpring Security6.xXác thực & phân quyền (JWT)Spring Data JPA3.xORM / truy cập databaseMySQL8.xCơ sở dữ liệuMaven3.xQuản lý dependencies
-Frontend
-Công nghệPhiên bảnMô tảReact18.xUI frameworkJavaScript (ES6+)—Ngôn ngữ lập trìnhAxios—Gọi HTTP APIReact Router—Điều hướng trang
+- Them, sua, xoa thong tin nhan vien
+- Quan ly ho so ca nhan, hop dong lao dong
+- Phan quyen theo vai tro (Admin, HR, Nhan vien)
 
-Cấu Trúc Dự Án
+### Cham Cong va Nghi Phep
+
+- Theo doi gio vao/ra hang ngay
+- Quan ly don xin nghi phep, phe duyet online
+- Bao cao cham cong theo thang/quy
+
+### Tinh Luong
+
+- Tu dong tinh luong dua tren bang cong
+- Quan ly phu cap, thuong, khau tru
+- Xuat bang luong PDF
+
+### Bao Cao va Thong Ke
+
+- Dashboard tong quan nhan su
+- Bieu do phan tich theo thoi gian
+- Xuat bao cao Excel/PDF
+
+---
+
+## Cong Nghe Su Dung
+
+### Backend
+
+| Cong nghe       | Phien ban | Mo ta                       |
+| --------------- | --------- | --------------------------- |
+| Java            | 17+       | Ngon ngu lap trinh chinh    |
+| Spring Boot     | 3.x       | Framework backend           |
+| Spring Security | 6.x       | Xac thuc & phan quyen (JWT) |
+| Spring Data JPA | 3.x       | ORM / truy cap database     |
+| MySQL           | 8.x       | Co so du lieu               |
+| Maven           | 3.x       | Quan ly dependencies        |
+
+### Frontend
+
+| Cong nghe         | Phien ban | Mo ta              |
+| ----------------- | --------- | ------------------ |
+| React             | 18.x      | UI framework       |
+| JavaScript (ES6+) | -         | Ngon ngu lap trinh |
+| Axios             | -         | Goi HTTP API       |
+| React Router      | -         | Dieu huong trang   |
+
+---
+
+## Cau Truc Du An
+
+```
 HRM/
-├── BE/ # Backend (Spring Boot)
-│ ├── src/
-│ │ ├── main/
-│ │ │ ├── java/
-│ │ │ │ └── com/hrm/
-│ │ │ │ ├── controller/ # REST Controllers
-│ │ │ │ ├── service/ # Business Logic
-│ │ │ │ ├── repository/ # Data Access Layer
-│ │ │ │ ├── model/ # Entity / DTO
-│ │ │ │ └── config/ # Cấu hình Spring
-│ │ │ └── resources/
-│ │ │ └── application.properties
-│ │ └── test/
-│ └── pom.xml
+├── BE/                         # Backend (Spring Boot)
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── com/hrm/
+│   │   │   │       ├── controller/    # REST Controllers
+│   │   │   │       ├── service/       # Business Logic
+│   │   │   │       ├── repository/    # Data Access Layer
+│   │   │   │       ├── model/         # Entity / DTO
+│   │   │   │       └── config/        # Cau hinh Spring
+│   │   │   └── resources/
+│   │   │       └── application.properties
+│   │   └── test/
+│   └── pom.xml
 │
-├── FE/ # Frontend (React)
-│ ├── public/
-│ ├── src/
-│ │ ├── components/ # Các component dùng chung
-│ │ ├── pages/ # Các trang chính
-│ │ ├── services/ # Gọi API
-│ │ ├── hooks/ # Custom hooks
-│ │ └── App.js
-│ └── package.json
+├── FE/                         # Frontend (React)
+│   ├── public/
+│   ├── src/
+│   │   ├── components/         # Cac component dung chung
+│   │   ├── pages/              # Cac trang chinh
+│   │   ├── services/           # Goi API
+│   │   ├── hooks/              # Custom hooks
+│   │   └── App.js
+│   └── package.json
 │
 └── README.md
+```
 
-Yêu Cầu Hệ Thống
-Trước khi cài đặt, đảm bảo máy bạn đã có:
+---
 
-Java 17 trở lên
-Maven 3.6+
-Node.js 16+ và npm 8+
-MySQL 8.0+
+## Yeu Cau He Thong
 
-Cài Đặt & Chạy
+Truoc khi cai dat, dam bao may ban da co:
 
-1. Clone dự án
-   bashgit clone https://github.com/nguyenvudev/HRM.git
-   cd HRM
-2. Cài đặt Database
-   Tạo database mới:
-   sqlCREATE DATABASE hrm_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-3. Chạy Backend
-   bashcd BE
+- **Java** 17 tro len
+- **Maven** 3.6+
+- **Node.js** 16+ va **npm** 8+
+- **MySQL** 8.0+
 
-# Cấu hình database trong src/main/resources/application.properties
+---
 
-# (xem phần Cấu Hình bên dưới)
+## Cai Dat va Chay
 
-# Build và chạy
+### 1. Clone du an
 
+```bash
+git clone https://github.com/nguyenvudev/HRM.git
+cd HRM
+```
+
+### 2. Cai dat Database
+
+Tao database moi:
+
+```sql
+CREATE DATABASE hrm_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+### 3. Chay Backend
+
+```bash
+cd BE
 mvn clean install
 mvn spring-boot:run
-Backend sẽ chạy tại: http://localhost:8080 4. Chạy Frontend
-bashcd FE
+```
 
-# Cài đặt dependencies
+Backend se chay tai: `http://localhost:8080`
 
+### 4. Chay Frontend
+
+```bash
+cd FE
 npm install
-
-# Chạy development server
-
 npm start
-Frontend sẽ chạy tại: http://localhost:3000
+```
 
-⚙️ Cấu Hình
-Chỉnh sửa file BE/src/main/resources/application.properties:
-properties# Database
+Frontend se chay tai: `http://localhost:3000`
+
+---
+
+## Cau Hinh
+
+Chinh sua file `BE/src/main/resources/application.properties`:
+
+```properties
+# Database
 spring.datasource.url=jdbc:mysql://localhost:3306/hrm_db
 spring.datasource.username=your_username
 spring.datasource.password=your_password
 spring.jpa.hibernate.ddl-auto=update
 
-# JWT Secret
-
+# JWT
 jwt.secret=your_jwt_secret_key
 jwt.expiration=86400000
 
 # Server
-
 server.port=8080
-Chỉnh sửa URL API trong frontend (file .env hoặc src/services/):
-envREACT_APP_API_URL=http://localhost:8080/api
+```
 
-API Documentation
-Sau khi chạy backend, truy cập Swagger UI để xem tài liệu API:
+Cau hinh URL API trong frontend (file `.env`):
+
+```env
+REACT_APP_API_URL=http://localhost:8080/api
+```
+
+---
+
+## API Documentation
+
+Sau khi chay backend, truy cap Swagger UI:
+
+```
 http://localhost:8080/swagger-ui.html
-Một số endpoint chính:
-MethodEndpointMô tảPOST/api/auth/loginĐăng nhậpGET/api/employeesDanh sách nhân viênPOST/api/employeesThêm nhân viênPUT/api/employees/{id}Cập nhật nhân viênDELETE/api/employees/{id}Xóa nhân viênGET/api/attendanceDữ liệu chấm côngGET/api/payrollBảng lương
+```
 
-Đóng Góp
-Mọi đóng góp đều được chào đón! Để đóng góp:
+Mot so endpoint chinh:
 
-Fork dự án
-Tạo branch tính năng mới (git checkout -b feature/ten-tinh-nang)
-Commit thay đổi (git commit -m 'Thêm tính năng X')
-Push lên branch (git push origin feature/ten-tinh-nang)
-Mở Pull Request
+| Method | Endpoint              | Mo ta               |
+| ------ | --------------------- | ------------------- |
+| POST   | `/api/auth/login`     | Dang nhap           |
+| GET    | `/api/employees`      | Danh sach nhan vien |
+| POST   | `/api/employees`      | Them nhan vien      |
+| PUT    | `/api/employees/{id}` | Cap nhat nhan vien  |
+| DELETE | `/api/employees/{id}` | Xoa nhan vien       |
+| GET    | `/api/attendance`     | Du lieu cham cong   |
+| GET    | `/api/payroll`        | Bang luong          |
+
+---
+
+## Dong Gop
+
+Moi dong gop deu duoc chao don! De dong gop:
+
+1. Fork du an
+2. Tao branch tinh nang moi (`git checkout -b feature/ten-tinh-nang`)
+3. Commit thay doi (`git commit -m 'Them tinh nang X'`)
+4. Push len branch (`git push origin feature/ten-tinh-nang`)
+5. Mo Pull Request
+
+---
+
+## Tac Gia
+
+**Nguyen Vu** — [@nguyenvudev](https://github.com/nguyenvudev)
+
+---
+
+## Giay Phep
+
+Du an nay duoc phan phoi theo giay phep MIT. Xem file [LICENSE](LICENSE) de biet them chi tiet.
